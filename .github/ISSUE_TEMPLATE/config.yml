@@ -1,0 +1,9 @@
+# Configurazione del chooser delle issue.
+# Il gioco apre una issue **già compilata** (titolo, corpo, label): per non
+# finire dentro il chooser dei template serve che l'issue in bianco resti
+# possibile, quindi `blank_issues_enabled: true` non si tocca.
+blank_issues_enabled: true
+contact_links:
+  - name: "PumpWars — la build di collaudo"
+    url: https://dvdred.github.io/simple-web-games/pumpwars/
+    about: "Apri il gioco, gioca una run, poi torna qui con la segnalazione."

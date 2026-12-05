@@ -1,0 +1,65 @@
+# La "pagina di feedback" su GitHub: gli stessi dati del modulo locale di
+# PumpWars (`feedback/static/index.html` nel repo del gioco) — tipo, mezzo,
+# difficoltà, esito e note — ma come issue form.
+#
+# Il gioco, quando gira su Pages, apre questo modulo con `?template=` e compila
+# il campo `run`: i nomi degli `id` qui sotto sono il contratto col gioco
+# (`game/data/feedback.json` → `github.run_field`). Cambiare un `id` qui senza
+# cambiarlo là vuol dire precompilare un campo che non esiste.
+
+name: "PumpWars — collaudo"
+description: "Bug, nota o idea sulla build di collaudo di PumpWars"
+title: "[PumpWars] "
+labels: ["pumpwars"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        La build di collaudo è qui: <https://dvdred.github.io/simple-web-games/pumpwars/>
+        (desktop, tastiera). Il gioco è in sviluppo: bug, bilanciamento sballato e
+        idee sono tutti utili.
+
+        Se hai premuto *FEEDBACK SULLA RUN* a fine partita, il campo qui sotto è
+        già compilato: lascialo com'è, serve a capire su cosa stavi giocando.
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo di segnalazione
+      options:
+        - bug — qualcosa non funziona
+        - nota — bilanciamento o ritmo
+        - idea — una cosa che aggiungerei
+    validations:
+      required: true
+
+  - type: input
+    id: run
+    attributes:
+      label: Dati della run
+      description: "Lo scrive il gioco quando apri la segnalazione da lì. Se arrivi dal repo, lascialo vuoto o descrivi la run a parole."
+      placeholder: "v0.30.2+113 · sconfitta · CIELO DI RUGGINE (level_01) · onda 3/15 · ornitottero · normale · punteggio 1234"
+    validations:
+      required: false
+
+  - type: textarea
+    id: note
+    attributes:
+      label: Cosa è successo
+      description: "Cosa stavi facendo, cosa ti aspettavi, cosa è andato diverso."
+      placeholder: "Al terzo boss il proiettile attraversava il muro…"
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - altro
+    validations:
+      required: false

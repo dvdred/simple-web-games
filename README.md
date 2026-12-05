@@ -28,6 +28,10 @@ Niente build, niente framework obbligatori: apri l’`index.html` e **boom**, se
 
 - **HoloDice Momento** 🎲 – dadi 3D che si fanno fotografare sulle facce.  
 - **MatrixEscape 3D** 🕶️ – fuggi dal code-rain prima che il System ti mangi.  
+- **PumpWars** 🛠️ – shooter steampunk a pixel art, **build di collaudo** in
+  sviluppo: quindici ondate, un idrovettore da tenere in pressione. Desktop e
+  tastiera; le segnalazioni vanno nelle issue (vedi
+  [PUMPWARS-NOTICE.md](PUMPWARS-NOTICE.md)).  
 - Prossimi idee? (chi le potrebbe scrivere sei tu):  
   – un platform che si gioca nel DOM inspector  
   – un rhythm-game che usa le Web Speech API per cantare gli enigmi  
@@ -40,6 +44,27 @@ Niente build, niente framework obbligatori: apri l’`index.html` e **boom**, se
 
 Vanilla JS, WebGL, WebGPU, WebXR, WebAssembly (se ti va di compilare Doom in Rust), SharedArrayBuffer, WebCodecs, WebTransport…  
 **Se esiste una API, qui deve diventare un gioco.**  
+
+---
+
+## 🚀 Come arriva qui la build di PumpWars
+
+Il sito è statico e pubblicato da GitHub Actions: `main` contiene solo testo
+(questo file, i giochi vecchi, i template delle issue), mentre la build del gioco
+— **~70 MB di WASM e pacchetto** — vive in un **asset di release**. Così il repo
+non cresce di 70 MB a ogni ripubblicazione.
+
+1. Nel repo del gioco: `make publish-pages` → `tmp/pumpwars-web-<versione>.zip`
+   (controlla che nel pacchetto non finiscano test né sorgenti).
+2. `gh release create <tag> tmp/pumpwars-web-<versione>.zip`
+3. Il workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
+   prende lo zip dell'ultima release, lo mette in `pumpwars/` accanto
+   all'arcade e pubblica su Pages.
+
+La pagina delle segnalazioni è il modulo
+[`.github/ISSUE_TEMPLATE/pumpwars-feedback.yml`](.github/ISSUE_TEMPLATE/pumpwars-feedback.yml);
+il pulsante *FEEDBACK SULLA RUN* dentro al gioco apre lo stesso modulo già
+compilato con versione, livello, punteggio e difficoltà.
 
 ---
 
