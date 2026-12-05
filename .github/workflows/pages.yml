@@ -1,0 +1,81 @@
+# Sito statico su GitHub Pages = l'arcade (questo repo) + la build del gioco.
+#
+# Perché così: la build web di PumpWars pesa ~70 MB di binari (wasm + pck).
+# Committarla in `main` vorrebbe dire 70 MB di storia git a ogni ripubblicazione.
+# Qui invece i binari vivono in un **asset di release** e il workflow li prende
+# al volo: nel repo non entra niente che non sia testo.
+#
+# Come si pubblica (dettagli in README.md):
+#   1. nel repo del gioco: `make publish-pages` → tmp/pumpwars-web-<versione>.zip
+#   2. `gh release create <tag> tmp/pumpwars-web-<versione>.zip`
+#   3. questo workflow parte da solo e ripubblica il sito.
+# Per rimandare online l'ultima build senza fare una release: Actions → pages →
+# Run workflow (il campo `tag` vuoto significa "l'ultima release").
+
+name: pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release da pubblicare (vuoto = l'ultima)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Arcade + build del gioco
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          mkdir -p "$site"
+          # l'arcade sono solo file del sito: niente .git né roba di GitHub
+          rsync -a --exclude '.git' --exclude '.github' ./ "$site/"
+
+          tag="${TAG:-$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)}"
+          # `TAG` viene da un input del dispatch (solo chi ha write), ma resta
+          # un parametro: si accetta solo la forma di un tag, mai una stringa
+          # arbitraria dentro un comando.
+          if [[ ! "$tag" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "tag non valido: $tag"; exit 1
+          fi
+          echo "build dal tag: $tag"
+          tmp="$(mktemp -d)"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'pumpwars-web-*.zip' --dir "$tmp"
+          unzip -q "$tmp"/pumpwars-web-*.zip -d "$site/pumpwars"
+          cp PUMPWARS-NOTICE.md "$site/pumpwars/NOTICE.md"
+
+          # un pacchetto monco si ferma qui, non arriva a chi gioca
+          for f in index.html index.js index.wasm index.pck; do
+            test -s "$site/pumpwars/$f" || { echo "manca pumpwars/$f"; exit 1; }
+          done
+          du -sh "$site/pumpwars"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deploy
+        uses: actions/deploy-pages@v4
