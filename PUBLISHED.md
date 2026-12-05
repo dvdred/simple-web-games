@@ -15,6 +15,20 @@ insieme la traccia di cosa è in linea.
 |---|---|---|---|
 | 2026-12-05 17:44 | PumpWars 0.31.0+114 | `pumpwars-0.31.0-114` | 41.542.333 B |
 | 2026-12-05 20:58 | PumpWars 0.32.1+117 | `pumpwars-0.32.1-117` | 43.118.931 B · sha256 `92ae745d…` |
+| 2026-12-05 22:27 | PumpWars 0.33.0+119 | `pumpwars-0.33.0-119` | 43.119.790 B · sha256 `3646964c…` |
+
+## Cosa contiene 0.33.0+119
+
+- la pagina dei collaudi è **di sola lettura**: il modulo compare solo quando ci
+  si arriva dal gioco, con la partita nel frammento (`#run=…`); il Worker
+  rifiuta con `400` un invio che non porta i numeri di una run, quindi la
+  regola non è solo nell'interfaccia;
+- dopo l'invio l'URL torna pulito (`history.replaceState`) e la pagina mostra la
+  conferma: «indietro» porta al gioco, non a un modulo già usato — per un altro
+  collaudo serve un'altra run;
+- il registro ha un **pannello** (`/admin` sul Worker) per correggere, nascondere
+  o cancellare una riga: accesso con parola d'ordine, cookie di 12 ore, freno ai
+  tentativi. Non è linkato e non è nel pacchetto pubblico.
 
 ## Cosa contiene 0.32.1+117
 
