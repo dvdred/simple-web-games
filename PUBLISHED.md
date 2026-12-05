@@ -16,6 +16,18 @@ insieme la traccia di cosa è in linea.
 | 2026-12-05 17:44 | PumpWars 0.31.0+114 | `pumpwars-0.31.0-114` | 41.542.333 B |
 | 2026-12-05 20:58 | PumpWars 0.32.1+117 | `pumpwars-0.32.1-117` | 43.118.931 B · sha256 `92ae745d…` |
 | 2026-12-05 22:27 | PumpWars 0.33.0+119 | `pumpwars-0.33.0-119` | 43.119.790 B · sha256 `3646964c…` |
+| 2026-12-05 23:28 | PumpWars 0.34.0+120 | `pumpwars-0.34.0-120` | 43.119.987 B · sha256 `67a3b670…` |
+
+## Cosa contiene 0.34.0+120
+
+- i mezzi hanno il colore che gli spetta nelle barre sotto i nomi: la
+  **tartaruga è verde** (`#6BC24C`) e l'**assiolo è ciano** (`#5CF2F2`), presi
+  dall'`accent` di `vehicles.json`, quindi alone in gioco e serbatoio seguono;
+- nella pagina dei collaudi, col tipo **bug** il pulsante di invio non si spegne
+  più: dice «APRI LA SEGNALAZIONE SU GITHUB» e apre la issue con la run e la
+  nota già dentro (il link duplicato nel box informativo è sparito);
+- tagline: «Gioca per lasciare un collaudo: un minuto, e il prossimo giro è
+  migliore.»
 
 ## Cosa contiene 0.33.0+119
 
