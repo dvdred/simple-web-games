@@ -18,6 +18,21 @@ insieme la traccia di cosa è in linea.
 | 2026-12-05 22:27 | PumpWars 0.33.0+119 | `pumpwars-0.33.0-119` | 43.119.790 B · sha256 `3646964c…` |
 | 2026-12-05 23:28 | PumpWars 0.34.0+120 | `pumpwars-0.34.0-120` | 43.119.987 B · sha256 `67a3b670…` |
 | 2026-12-06 14:21 | PumpWars 0.35.0+121 | `pumpwars-0.35.0-121` | 43.129.919 B · sha256 `4a9abb33…` |
+| 2026-12-06 15:03 | PumpWars 0.36.0+122 | `pumpwars-0.36.0-122` | 43.132.146 B · sha256 `fd4bbd0a…` |
+
+## Cosa contiene 0.36.0+122
+
+- **sul telefono lo schermo intero parte da solo**: la voce SCHERMO INTERO nasce
+  accesa su un dispositivo col dito, e un salvataggio vecchio la accende una
+  volta sola (chi la spegne poi resta in finestra). Il browser accetta la
+  richiesta solo dentro un gesto, quindi parte al primo tocco; su iOS Safari,
+  dove l'API non esiste, si resta in finestra senza insistere;
+- **F11 e la riga di OPZIONI leggono il salvataggio**, non lo stato del motore:
+  nel browser `DisplayServer` non sa di essere a schermo intero;
+- **reflect: la pipeline di pubblicazione adesso parte dalla release**. I run
+  nati dall'evento `release` fallivano in 1 secondo senza eseguire nessuno step
+  perché l'ambiente `github-pages` accettava solo il branch `main`: aggiunta la
+  policy dei tag `pumpwars-*`.
 
 ## Cosa contiene 0.35.0+121
 

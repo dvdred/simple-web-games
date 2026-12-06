@@ -46,6 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           set -euo pipefail
           site="$RUNNER_TEMP/site"
@@ -53,10 +54,15 @@ jobs:
           # l'arcade sono solo file del sito: niente .git né roba di GitHub
           rsync -a --exclude '.git' --exclude '.github' ./ "$site/"
 
-          tag="${TAG:-$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)}"
-          # `TAG` viene da un input del dispatch (solo chi ha write), ma resta
-          # un parametro: si accetta solo la forma di un tag, mai una stringa
-          # arbitraria dentro un comando.
+          # Il tag dell'evento `release` è quello giusto per definizione: `gh
+          # release view` risponde con l'ultima release per **data di creazione**,
+          # e una draft preparata prima di pubblicare la precedente fa scegliere
+          # il pacchetto vecchio (deploy verde, sito fermo: successo il 2026-12-06).
+          tag="${TAG:-${RELEASE_TAG:-$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)}}"
+          # `TAG` viene da un input del dispatch (solo chi ha write), `RELEASE_TAG`
+          # dal tag della release: entrambi passano per `env:` (mai interpolati
+          # dentro il comando) e finiscono comunque nel controllo di forma qui
+          # sotto, perché restano parametri.
           if [[ ! "$tag" =~ ^[A-Za-z0-9._-]+$ ]]; then
             echo "tag non valido: $tag"; exit 1
           fi
