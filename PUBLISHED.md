@@ -20,6 +20,21 @@ insieme la traccia di cosa è in linea.
 | 2026-12-06 14:21 | PumpWars 0.35.0+121 | `pumpwars-0.35.0-121` | 43.129.919 B · sha256 `4a9abb33…` |
 | 2026-12-06 15:03 | PumpWars 0.36.0+122 | `pumpwars-0.36.0-122` | 43.132.146 B · sha256 `fd4bbd0a…` |
 | 2026-12-06 19:19 | PumpWars 0.36.1+123 | `pumpwars-0.36.1-123` | 43.132.755 B · sha256 `4f441d4f…` |
+| 2026-12-06 20:44 | PumpWars 0.36.2+124 | `pumpwars-0.36.2-124` | 43.132.882 B · sha256 `5896a319…` |
+
+## Cosa contiene 0.36.2+124
+
+- **il joystick non compare più sui PC, davvero.** La 0.36.1 aveva corretto il
+  rilevamento del dito nel browser, ma `Main` accendeva il layer con il solo
+  stato del gioco (`set_active(state == PLAYING)`): in partita i comandi
+  comparivano su qualunque macchina. Ora l'unico ingresso è
+  `TouchControls.set_playing(playing)`, che dentro applica
+  `playing and is_touch_device()` — dimenticarsi il controllo del dispositivo
+  non è più possibile;
+- **`?diag=1` porta `ta=`** accanto a `touch=`: il primo dice se il layer è
+  acceso adesso, il secondo se il gioco crede di avere un dito. Erano diversi
+  (0 e 1) ed era il difetto;
+- 87 controlli in `make test-touch`, quattro dei quali sul layer.
 
 ## Cosa contiene 0.36.1+123
 
