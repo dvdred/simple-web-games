@@ -19,6 +19,21 @@ insieme la traccia di cosa è in linea.
 | 2026-12-05 23:28 | PumpWars 0.34.0+120 | `pumpwars-0.34.0-120` | 43.119.987 B · sha256 `67a3b670…` |
 | 2026-12-06 14:21 | PumpWars 0.35.0+121 | `pumpwars-0.35.0-121` | 43.129.919 B · sha256 `4a9abb33…` |
 | 2026-12-06 15:03 | PumpWars 0.36.0+122 | `pumpwars-0.36.0-122` | 43.132.146 B · sha256 `fd4bbd0a…` |
+| 2026-12-06 19:19 | PumpWars 0.36.1+123 | `pumpwars-0.36.1-123` | 43.132.755 B · sha256 `4f441d4f…` |
+
+## Cosa contiene 0.36.1+123
+
+- **sul PC i comandi mobile non compaiono più.** Nel browser
+  `DisplayServer.is_touchscreen_available()` è `"ontouchstart" in window`, che su
+  Chrome desktop è vero anche senza un dito: da lì joystick, tasti e HUD mobile
+  su qualunque PC. Ora sul web contano `navigator.maxTouchPoints > 0` **e**
+  `(pointer: coarse)`: un portatile col touchscreen ma col trackpad resta a
+  tastiera, un telefono no;
+- **lo schermo intero automatico torna a essere solo del telefono**: la
+  migrazione ricalcola il default col segnale giusto (`display_v2`), quindi chi
+  l'aveva acceso per errore su un PC torna in finestra;
+- `?diag=1` porta anche `touch=0/1`, per capire da che parte sta il gioco senza
+  guardare lo schermo.
 
 ## Cosa contiene 0.36.0+122
 
