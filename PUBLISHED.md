@@ -17,6 +17,19 @@ insieme la traccia di cosa è in linea.
 | 2026-12-05 20:58 | PumpWars 0.32.1+117 | `pumpwars-0.32.1-117` | 43.118.931 B · sha256 `92ae745d…` |
 | 2026-12-05 22:27 | PumpWars 0.33.0+119 | `pumpwars-0.33.0-119` | 43.119.790 B · sha256 `3646964c…` |
 | 2026-12-05 23:28 | PumpWars 0.34.0+120 | `pumpwars-0.34.0-120` | 43.119.987 B · sha256 `67a3b670…` |
+| 2026-12-06 14:21 | PumpWars 0.35.0+121 | `pumpwars-0.35.0-121` | 43.129.919 B · sha256 `4a9abb33…` |
+
+## Cosa contiene 0.35.0+121
+
+- **sul telefono si gioca col dito**: joystick virtuale a sinistra (nasce sotto
+  il pollice), FUOCO tondo a destra da tenere premuto, SPECIALE sopra di lui
+  (l'ornitottero scatta, il leone carica l'onda), PAUSA in alto a destra e barra
+  del nitro in alto a sinistra — solo su mobile, con l'HUD riposizionata;
+- **menu e sottopannelli pilotabili col dito**: opzioni, scelta del livello,
+  garage, classifica, istruzioni, officina. I veli decorativi non si mangiano
+  più i click (era un difetto vero, anche col mouse: la scelta del livello non
+  rispondeva e metà della schermata iniziale era morta);
+- **a fine run un tocco riparte**; solo la targa FINE RUN porta al menu.
 
 ## Cosa contiene 0.34.0+120
 
