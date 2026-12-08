@@ -21,6 +21,28 @@ insieme la traccia di cosa è in linea.
 | 2026-12-06 15:03 | PumpWars 0.36.0+122 | `pumpwars-0.36.0-122` | 43.132.146 B · sha256 `fd4bbd0a…` |
 | 2026-12-06 19:19 | PumpWars 0.36.1+123 | `pumpwars-0.36.1-123` | 43.132.755 B · sha256 `4f441d4f…` |
 | 2026-12-06 20:44 | PumpWars 0.36.2+124 | `pumpwars-0.36.2-124` | 43.132.882 B · sha256 `5896a319…` |
+| 2026-12-08 22:56 | PumpWars 0.40.0+128 | `pumpwars-0.40.0-128` | 43.238.236 B · sha256 `7b112866…` |
+
+## Cosa contiene 0.40.0+128
+
+- **il livello 2, il deserto**, con il **tornado che attraversa lo schermo**: entra
+  da fuori a sinistra, spazza la fascia dei nemici ed esce a destra in **18 s**
+  (~46 px/s), e la tromba è il **20% più grande** della prima versione (216 px);
+- **la rotazione è uno shader**, non un atlante: ogni riga della sprite 132×192
+  scivola in orizzontale in funzione della quota e del tempo, arrotondata al
+  pixel, piede fermo e cima che sbandiera. Attorno: strato posteriore in
+  controfase, 26 granelli di sabbia in orbita dentro il cono, gonna a terra e
+  getto di polvere quando un corpo viene sbalzato;
+- **vento in loop** per tutto l'evento, spento all'uscita del nodo;
+- **boss del deserto più robusto** e **rifornimento con UFO**, raggio e suoni
+  prima del primo boss;
+- 🐛 **il tornado fantasma**: al livello 1, che non dichiara l'evento, ne partiva
+  uno **invisibile** alla 3ª ondata che catturava e sbalzava comunque i corpi.
+  Ora un livello senza il blocco `tornado` non ce l'ha, e senza sprite l'evento
+  si annulla invece di esistere senza farsi vedere;
+- 63 controlli in `make test-tornado` (erano 34), e il PNG della tromba ha un
+  costruttore deterministico (`art/build_tornado_funnel.py --check`) dentro
+  `make check-art`.
 
 ## Cosa contiene 0.36.2+124
 
